@@ -43,6 +43,20 @@
             flex-shrink: 0;
             margin-top: 2px;
         }
+        /* Scrollbar styling for textareas */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800">
@@ -56,130 +70,171 @@
 
         <header class="text-center mb-8 md:mb-12">
             <h1 class="text-4xl md:text-5xl font-bold text-gray-900 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500">
-                PRO ATS Resume Analyser <span class="text-sm font-medium text-white bg-indigo-500 rounded-full px-3 py-1 ml-2">AI Powered</span>
+                PRO ATS Resume Analyzer <span class="text-sm font-medium text-white bg-indigo-500 rounded-full px-3 py-1 ml-2 align-middle">AI Powered</span>
             </h1>
-            <p class="text-gray-600 mt-3 text-lg max-w-3xl mx-auto">The complete AI toolkit to tailor your resume and beat the ATS for your target job..</p>
+            <p class="text-gray-600 mt-3 text-lg max-w-3xl mx-auto">The complete AI toolkit to tailor your resume and beat the ATS for your target job.</p>
         </header>
 
         <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-200">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div>
-                    <h2 class="text-xl font-semibold mb-4 text-gray-800">Step 1: Provide Your Resume</h2>
+                <!-- Step 1: Resume Input -->
+                <div class="flex flex-col h-full">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <span class="bg-blue-100 text-blue-600 py-1 px-3 rounded-full text-sm font-bold mr-3">1</span>
+                        Provide Your Resume
+                    </h2>
                     <div class="flex border-b mb-4">
-                        <button id="tab-pdf" class="tab-btn py-2 px-4 font-medium text-gray-600 border-b-2 tab-active">Upload PDF</button>
-                        <button id="tab-text" class="tab-btn py-2 px-4 font-medium text-gray-500 border-b-2 border-transparent">Paste Text</button>
+                        <button id="tab-pdf" class="tab-btn py-2 px-4 font-medium text-gray-600 border-b-2 tab-active transition-colors duration-200">Upload PDF</button>
+                        <button id="tab-text" class="tab-btn py-2 px-4 font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 transition-colors duration-200">Paste Text</button>
                     </div>
-                    <div id="pdf-content">
-                        <div id="pdf-dropzone" class="relative border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 bg-gray-50 transition flex flex-col justify-center items-center min-h-[216px]">
-                            <input type="file" id="resume-file" accept=".pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
-                            <div id="dropzone-prompt-content">
-                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                                <p class="mt-2 text-sm text-gray-600"><span class="font-semibold text-blue-600">Click to upload</span> or drag to update</p>
-                                <p class="mt-1 text-xs text-gray-500">PDF only</p>
-                            </div>
-                            <div id="dropzone-success-content" class="hidden">
-                                <svg class="mx-auto h-12 w-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                <p id="pdf-name" class="mt-2 text-sm font-semibold text-gray-800 break-all"></p>
-                                <p class="mt-1 text-xs text-gray-500">Click or drop a new file to replace</p>
+                    
+                    <div class="flex-grow relative">
+                        <!-- PDF Dropzone -->
+                        <div id="pdf-content" class="h-full">
+                            <div id="pdf-dropzone" class="relative border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 bg-gray-50 transition-all duration-300 flex flex-col justify-center items-center min-h-[300px] h-full">
+                                <input type="file" id="resume-file" accept=".pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                                
+                                <div id="dropzone-prompt-content" class="pointer-events-none">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                                    <p class="mt-2 text-sm text-gray-600"><span class="font-semibold text-blue-600">Click to upload</span> or drag to update</p>
+                                    <p class="mt-1 text-xs text-gray-500">PDF only</p>
+                                </div>
+
+                                <div id="dropzone-success-content" class="hidden pointer-events-none">
+                                    <svg class="mx-auto h-16 w-16 text-green-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <p class="text-sm font-semibold text-gray-900">File Selected:</p>
+                                    <p id="pdf-name" class="mt-1 text-sm text-gray-700 font-mono bg-white px-2 py-1 rounded border break-all max-w-[250px]"></p>
+                                    <p class="mt-4 text-xs text-gray-400">Drag another file to replace</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div id="text-content" class="hidden">
-                        <textarea id="resume-text" rows="12" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 bg-gray-50" placeholder="Paste the full text of your resume here..."></textarea>
+
+                        <!-- Text Area Input -->
+                        <div id="text-content" class="hidden h-full">
+                            <textarea id="resume-text" class="w-full h-full min-h-[300px] p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 bg-gray-50 resize-y font-mono text-sm" placeholder="Paste the full text of your resume here..."></textarea>
+                        </div>
                     </div>
                 </div>
-                <div>
-                     <h2 class="text-xl font-semibold mb-4 text-gray-800">Step 2: Add Your Job Description</h2>
-                    <textarea id="job-desc" rows="15" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 bg-gray-50" placeholder="Add your job discription here!.."></textarea>
+
+                <!-- Step 2: Job Description -->
+                <div class="flex flex-col h-full">
+                     <h2 class="text-xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <span class="bg-blue-100 text-blue-600 py-1 px-3 rounded-full text-sm font-bold mr-3">2</span>
+                        Add Your Job Description
+                    </h2>
+                    <div class="flex-grow">
+                        <textarea id="job-desc" class="w-full h-full min-h-[360px] p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-300 bg-gray-50 resize-y font-mono text-sm" placeholder="Paste the job description here..."></textarea>
+                    </div>
                 </div>
             </div>
 
-            <div class="text-center mt-8">
-                <button id="analyze-btn" class="bg-blue-600 text-white font-bold py-3 px-12 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transform hover:scale-105 transition-all duration-300 shadow-lg flex items-center justify-center mx-auto">
-                    <span class="spinner w-5 h-5 mr-3 border-4 border-white border-t-transparent rounded-full animate-spin hidden"></span>
+            <div class="text-center mt-8 pt-6 border-t border-gray-100">
+                <button id="analyze-btn" class="bg-blue-600 text-white font-bold py-4 px-16 rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transform hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-blue-200 flex items-center justify-center mx-auto text-lg">
+                    <span class="spinner w-6 h-6 mr-3 border-4 border-white border-t-transparent rounded-full animate-spin hidden"></span>
                     <span class="btn-text">Analyze With AI</span>
                 </button>
             </div>
         </div>
 
-        <div id="results-section" class="mt-12 hidden">
-            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">AI Analysis Report</h2>
+        <!-- Results Section -->
+        <div id="results-section" class="mt-12 hidden space-y-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900">AI Analysis Report</h2>
+            
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
                 
+                <!-- Score Card -->
                 <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-xl border border-gray-200 flex flex-col items-center justify-center">
-                    <h3 class="text-xl font-semibold mb-4 text-gray-700">Overall Skill Match</h3>
+                    <h3 class="text-xl font-semibold mb-6 text-gray-700">Overall Match Score</h3>
                     <div class="relative w-48 h-48">
                         <svg class="w-full h-full" viewBox="0 0 120 120">
-                            <circle class="text-gray-200" stroke-width="12" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60" />
+                            <circle class="text-gray-100" stroke-width="12" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60" />
                             <circle id="progress-circle" class="progress-ring__circle text-blue-600" stroke-width="12" stroke-linecap="round" stroke="currentColor" fill="transparent" r="50" cx="60" cy="60"/>
                         </svg>
-                        <span id="score-text" class="absolute inset-0 flex items-center justify-center text-4xl font-bold text-gray-900">0%</span>
+                        <span id="score-text" class="absolute inset-0 flex items-center justify-center text-5xl font-bold text-gray-900">0%</span>
                     </div>
-                    <p id="score-feedback" class="text-center mt-4 text-gray-600 font-medium"></p>
-                    <hr class="w-full my-6 border-gray-200">
-                    <h4 class="text-xl font-semibold text-gray-700">Work Experience</h4>
-                    <p id="experience-check" class="text-center mt-2 font-semibold text-lg"></p>
+                    <p id="score-feedback" class="text-center mt-6 text-gray-600 font-medium px-4"></p>
+                    
+                    <div class="w-full mt-8 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                        <h4 class="text-sm uppercase tracking-wide font-bold text-gray-500 text-center mb-2">Experience Check</h4>
+                        <p id="experience-check" class="text-center font-bold text-lg"></p>
+                    </div>
                 </div>
 
+                <!-- Skills Analysis -->
                 <div class="lg:col-span-3 bg-white p-6 rounded-2xl shadow-xl border border-gray-200">
-                    <h3 class="text-xl font-semibold mb-4 text-gray-700">Keyword & Skill Analysis</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                             <h4 class="font-semibold text-gray-600 mb-2">Matched Hard Skills:</h4>
-                            <div id="hard-skills" class="flex flex-wrap gap-2"></div>
-                        </div>
-                         <div>
-                             <h4 class="font-semibold text-gray-600 mb-2">Matched Soft Skills:</h4>
-                            <div id="soft-skills" class="flex flex-wrap gap-2"></div>
-                        </div>
-                    </div>
-                     <hr class="my-6">
-                    <div>
-                        <h4 class="font-semibold text-red-600">Skills to Add to Your Resume:</h4>
-                        <div class="mt-4 space-y-4">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-700 border-b pb-2">Keyword & Skill Gap Analysis</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Matched Skills -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <h5 class="font-medium text-gray-700">Missing Hard Skills:</h5>
-                                <div id="missing-hard-skills" class="flex flex-wrap gap-2 mt-2"></div>
+                                <h4 class="font-semibold text-green-700 mb-2 flex items-center"><span class="mr-2">✓</span>Matched Hard Skills</h4>
+                                <div id="hard-skills" class="flex flex-wrap gap-2"></div>
                             </div>
                             <div>
-                                <h5 class="font-medium text-gray-700">Missing Soft Skills:</h5>
-                                <div id="missing-soft-skills" class="flex flex-wrap gap-2 mt-2"></div>
+                                <h4 class="font-semibold text-green-700 mb-2 flex items-center"><span class="mr-2">✓</span>Matched Soft Skills</h4>
+                                <div id="soft-skills" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+
+                        <hr class="border-gray-100">
+
+                        <!-- Missing Skills -->
+                        <div>
+                            <h4 class="font-semibold text-red-600 mb-3 flex items-center"><span class="mr-2">⚠️</span>Missing Keywords (Add these!)</h4>
+                            <div class="bg-red-50 p-4 rounded-xl border border-red-100 space-y-4">
+                                <div>
+                                    <h5 class="text-xs font-bold text-red-800 uppercase tracking-wide mb-2">Technical / Hard Skills</h5>
+                                    <div id="missing-hard-skills" class="flex flex-wrap gap-2"></div>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-red-800 uppercase tracking-wide mb-2">Soft Skills</h5>
+                                    <div id="missing-soft-skills" class="flex flex-wrap gap-2"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div id="generation-section" class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8 hidden">
-                <div class="lg:col-span-1">
-                    <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-200 mb-8">
-                        <h3 class="text-xl font-semibold mb-4 text-gray-700">AI Suggestions & Feedback</h3>
-                        <div id="suggestions-content" class="feedback-list">
-                            </div>
+            <!-- Detailed Feedback & Generated Resume -->
+            <div id="generation-section" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Suggestions -->
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-200">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-700">Detailed Feedback</h3>
+                        <div id="suggestions-content" class="feedback-list text-gray-600"></div>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-200">
-                        <h3 class="text-xl font-semibold mb-4 text-gray-700">AI Recommendations</h3>
-                        <div id="recommendations-content" class="feedback-list">
-                            </div>
+                        <h3 class="text-xl font-semibold mb-4 text-gray-700">Actionable Recommendations</h3>
+                        <div id="recommendations-content" class="feedback-list text-gray-600"></div>
                     </div>
                 </div>
                 
-                <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-xl border border-gray-200 flex flex-col">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="text-xl font-semibold text-gray-700">AI-Generated Resume</h3>
-                        <button id="copy-resume-btn" class="bg-gray-200 text-gray-700 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 transition-all duration-200">
+                <!-- Rewritten Resume -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-200 flex flex-col h-[600px]">
+                    <div class="flex justify-between items-center mb-4 pb-4 border-b">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-700">AI-Optimized Resume Draft</h3>
+                            <p class="text-xs text-gray-500 mt-1">Includes missing keywords naturally.</p>
+                        </div>
+                        <button id="copy-resume-btn" class="bg-gray-800 text-white font-semibold py-2 px-4 rounded-lg hover:bg-black focus:outline-none transition-colors flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                             Copy Text
                         </button>
                     </div>
-                    <textarea id="updated-resume-text" readonly class="w-full p-4 border border-gray-200 rounded-lg bg-gray-50 font-mono text-sm flex-grow"></textarea>
+                    <textarea id="updated-resume-text" readonly class="w-full p-4 border border-gray-200 rounded-lg bg-gray-50 font-mono text-sm flex-grow focus:outline-none text-gray-700"></textarea>
                 </div>
             </div>
         </div>
         
-        <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
-            <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm text-center">
-                <p id="modal-message-text" class="text-lg text-gray-700 mb-4"></p>
-                <button onclick="document.getElementById('message-modal').classList.add('hidden')" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Close</button>
+        <!-- Modal -->
+        <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50 backdrop-blur-sm transition-opacity">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-sm text-center transform scale-100 transition-transform">
+                <div class="mb-4 text-4xl" id="modal-icon">ℹ️</div>
+                <p id="modal-message-text" class="text-lg text-gray-700 mb-6 font-medium"></p>
+                <button onclick="document.getElementById('message-modal').classList.add('hidden'); document.getElementById('message-modal').classList.remove('flex')" class="bg-gray-900 text-white font-bold py-2 px-8 rounded-lg hover:bg-gray-800 transition-colors w-full">Got it</button>
             </div>
         </div>
     </div>
@@ -218,8 +273,20 @@
         let currentInputMode = 'pdf';
         
         // --- Tabbing Logic ---
-        tabPdf.addEventListener('click', () => { currentInputMode = 'pdf'; tabPdf.classList.add('tab-active'); tabText.classList.remove('tab-active'); pdfContent.classList.remove('hidden'); textContent.classList.add('hidden'); });
-        tabText.addEventListener('click', () => { currentInputMode = 'text'; tabText.classList.add('tab-active'); tabPdf.classList.remove('tab-active'); textContent.classList.remove('hidden'); pdfContent.classList.add('hidden'); });
+        tabPdf.addEventListener('click', () => { 
+            currentInputMode = 'pdf'; 
+            tabPdf.classList.add('tab-active'); 
+            tabText.classList.remove('tab-active'); 
+            pdfContent.classList.remove('hidden'); 
+            textContent.classList.add('hidden'); 
+        });
+        tabText.addEventListener('click', () => { 
+            currentInputMode = 'text'; 
+            tabText.classList.add('tab-active'); 
+            tabPdf.classList.remove('tab-active'); 
+            textContent.classList.remove('hidden'); 
+            pdfContent.classList.add('hidden'); 
+        });
 
         // --- File Dropzone & Parsing Logic ---
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => pdfDropzone.addEventListener(eventName, e => { e.preventDefault(); e.stopPropagation(); }, false));
@@ -248,13 +315,13 @@
                     resumeContent = await parsePdf(file);
                 } catch (error) {
                     console.error("PDF Parsing Error:", error);
-                    showMessage("Could not read the PDF file. It might be corrupted or protected.");
+                    showMessage("Could not read the PDF file. It might be corrupted or password protected.", "❌");
                     resumeContent = '';
                     showPrompt();
                     fileInput.value = '';
                 }
             } else if (file) {
-                showMessage('Please upload a valid PDF file.');
+                showMessage('Please upload a valid PDF file.', "⚠️");
                 showPrompt();
                 fileInput.value = '';
                 resumeContent = '';
@@ -290,6 +357,12 @@
         function setProgress(percent) {
             const offset = circumference - (percent / 100) * circumference;
             progressCircle.style.strokeDashoffset = offset;
+            
+            // Color coding based on score
+            if(percent >= 80) progressCircle.classList.replace('text-yellow-600', 'text-green-500');
+            else if(percent >= 60) progressCircle.classList.replace('text-red-600', 'text-blue-500');
+            else progressCircle.classList.add('text-blue-600');
+
             let currentScore = 0;
             const interval = setInterval(() => {
                 if (currentScore >= percent) {
@@ -302,8 +375,9 @@
             }, 15);
         }
         
-        function showMessage(message) { 
+        function showMessage(message, icon = "ℹ️") { 
             document.getElementById('modal-message-text').textContent = message; 
+            document.getElementById('modal-icon').textContent = icon;
             const modal = document.getElementById('message-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -311,24 +385,27 @@
 
         // --- Gemini AI Analysis ---
         async function analyzeWithGemini(resumeText, jobDescText) {
-            const apiKey = "AIzaSyDWxjdtAxQ0D_3P0v7KHAXeLb80a4U03X8"; // This will be handled by the execution environment
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            // SECURITY NOTE: In a production environment, never hardcode API keys in frontend code.
+            // For this environment, the key is handled by the platform.
+            const apiKey = "AIzaSyDWxjdtAxQ0D_3P0v7KHAXeLb80a4U03X8"; // Leave empty for environment injection
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
 
-            // MODIFICATION 1: Enhanced the system prompt to understand skill hierarchies.
-            const systemPrompt = `You are an expert ATS resume analyzer. Your task is to analyze a resume against a job description. Crucially, you must understand skill hierarchies. If the resume lists a broad skill (e.g., 'Data Science', 'ETL Development'), recognize that this encompasses related sub-skills (e.g., 'Data Modelling', 'Data Profiling', 'Data Staging'). **Do not list these implied sub-skills as 'missing'**. Instead, you can suggest in the 'suggestions' array that the user explicitly mention them for better keyword optimization. Your primary goal is to accurately reflect the candidate's probable skill set, not just perform a literal keyword match.`;
+            const systemPrompt = `You are an expert ATS resume analyzer. Your task is to analyze a resume against a job description. 
+            
+            CRITICAL RULES:
+            1. **Skill Hierarchies:** If the resume lists a broad skill (e.g., 'Data Science'), assume they know basic sub-skills. Do not list implied sub-skills as 'missing'.
+            2. **Output Format:** Return ONLY raw JSON. Do not include markdown formatting like \`\`\`json.
+            3. **Tone:** Be professional but encouraging.
+            `;
 
             const userQuery = `
                 Analyze the following resume and job description. Provide a detailed analysis in a valid JSON format.
 
                 **Resume:**
-                \`\`\`
-                ${resumeText}
-                \`\`\`
+                ${resumeText.substring(0, 10000)}
 
                 **Job Description:**
-                \`\`\`
-                ${jobDescText}
-                \`\`\`
+                ${jobDescText.substring(0, 5000)}
             `;
 
             const payload = {
@@ -339,24 +416,21 @@
                     responseSchema: {
                         type: "OBJECT",
                         properties: {
-                            "matchScore": { "type": "INTEGER", "description": "An overall match score from 0 to 100." },
+                            "matchScore": { "type": "INTEGER", "description": "Overall score 0-100" },
                             "experienceAnalysis": { 
                                 "type": "OBJECT",
-                                "description": "Analysis of work experience.",
                                 "properties": {
-                                    "requiredYears": { "type": "INTEGER", "description": "Years of experience required by the job. 0 if not specified." },
-                                    "foundYears": { "type": "INTEGER", "description": "Years of experience found in the resume. 0 if not found." },
-                                    "match": { "type": "BOOLEAN", "description": "True if found years meet or exceed required years." },
-                                    "feedbackText": { "type": "STRING", "description": "A concise feedback string for the UI (e.g., '✅ Match (5 of 3+ years)')."}
+                                    "match": { "type": "BOOLEAN" },
+                                    "feedbackText": { "type": "STRING" }
                                 }
                             },
-                            "matchedHardSkills": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "List of hard skills present in both the resume and job description." },
-                            "matchedSoftSkills": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "List of soft skills present in both." },
-                            "missingHardSkills": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "List of hard skills required by the job but missing from the resume." },
-                            "missingSoftSkills": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "List of soft skills required by the job but missing from the resume." },
-                            "suggestions": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "An array of actionable feedback points, starting with experience, then strengths, then opportunities for missing skills." },
-                            "recommendations": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "An array of 2-3 general recommendations to improve the resume's overall quality, such as formatting, using action verbs, and quantifying achievements. This should not include feedback on missing skills." },
-                            "generatedResume": { "type": "STRING", "description": "The full original resume text, professionally rewritten to seamlessly and naturally integrate the missing skills. It should maintain the original's tone and formatting." }
+                            "matchedHardSkills": { "type": "ARRAY", "items": { "type": "STRING" } },
+                            "matchedSoftSkills": { "type": "ARRAY", "items": { "type": "STRING" } },
+                            "missingHardSkills": { "type": "ARRAY", "items": { "type": "STRING" } },
+                            "missingSoftSkills": { "type": "ARRAY", "items": { "type": "STRING" } },
+                            "suggestions": { "type": "ARRAY", "items": { "type": "STRING" } },
+                            "recommendations": { "type": "ARRAY", "items": { "type": "STRING" } },
+                            "generatedResume": { "type": "STRING", "description": "Rewritten resume including missing keywords." }
                         }
                     }
                 }
@@ -369,12 +443,17 @@
             });
 
             if (!response.ok) {
-                console.error("API Error:", response.status, await response.text());
-                throw new Error(`API request failed with status ${response.status}`);
+                const errText = await response.text();
+                console.error("API Error:", response.status, errText);
+                throw new Error(`API request failed`);
             }
             
             const result = await response.json();
-            const jsonText = result.candidates[0].content.parts[0].text;
+            let jsonText = result.candidates[0].content.parts[0].text;
+            
+            // CLEANING: Remove Markdown code blocks if present
+            jsonText = jsonText.replace(/```json/g, '').replace(/```/g, '').trim();
+            
             return JSON.parse(jsonText);
         }
 
@@ -383,12 +462,19 @@
             const finalResumeText = (currentInputMode === 'text') ? resumeTextEl.value : resumeContent;
             const jobDescText = jobDescEl.value;
 
-            if (finalResumeText.trim() === '' || jobDescText.trim() === '') {
-                showMessage('Please re-upload your resume and review the job description to correct errors in your application.');
+            if (!finalResumeText || finalResumeText.trim() === '') {
+                showMessage('Please upload a PDF resume or paste the text.', "📄");
                 return;
             }
+            
+            if (!jobDescText || jobDescText.trim() === '') {
+                showMessage('Please paste the Job Description.', "💼");
+                return;
+            }
+
             analyzeBtn.disabled = true;
             analyzeBtn.classList.add('is-loading');
+            analyzeBtn.classList.remove('hover:-translate-y-1', 'shadow-lg'); // Remove hover effects while loading
             
             try {
                 const analysis = await analyzeWithGemini(finalResumeText, jobDescText);
@@ -397,53 +483,72 @@
                 resultsSection.classList.remove('hidden');
                 setProgress(analysis.matchScore);
                 
-                if (analysis.matchScore >= 80) { scoreFeedback.textContent = "Excellent match! Your resume is highly aligned."; scoreFeedback.className = "text-center mt-4 text-green-600 font-semibold"; } 
-                else if (analysis.matchScore >= 60) { scoreFeedback.textContent = "Good match. A few tweaks will make it even better."; scoreFeedback.className = "text-center mt-4 text-yellow-600 font-semibold"; } 
-                else { scoreFeedback.textContent = "Needs improvement. See suggestions to boost your score."; scoreFeedback.className = "text-center mt-4 text-red-600 font-semibold"; }
+                if (analysis.matchScore >= 80) { 
+                    scoreFeedback.textContent = "Excellent match! Your resume is highly aligned."; 
+                    scoreFeedback.className = "text-center mt-4 text-green-600 font-bold"; 
+                } 
+                else if (analysis.matchScore >= 60) { 
+                    scoreFeedback.textContent = "Good match. A few tweaks will make it even better."; 
+                    scoreFeedback.className = "text-center mt-4 text-blue-600 font-bold"; 
+                } 
+                else { 
+                    scoreFeedback.textContent = "Needs improvement. Review the missing skills below."; 
+                    scoreFeedback.className = "text-center mt-4 text-orange-600 font-bold"; 
+                }
 
                 // Experience Check
                 experienceCheckEl.textContent = analysis.experienceAnalysis.feedbackText;
-                experienceCheckEl.className = `text-center mt-2 font-semibold text-lg ${analysis.experienceAnalysis.match ? 'text-green-600' : 'text-red-600'}`;
+                experienceCheckEl.className = `text-center mt-2 font-bold text-lg ${analysis.experienceAnalysis.match ? 'text-green-600' : 'text-orange-600'}`;
 
                 // Populate Skills
-                const createKeywordChip = (keyword, type) => { const chip = document.createElement('span'); chip.textContent = keyword; let colors = 'bg-gray-100 text-gray-800'; if (type === 'hard') colors = 'bg-blue-100 text-blue-800'; if (type === 'soft') colors = 'bg-indigo-100 text-indigo-800'; if (type === 'missing') colors = 'bg-red-100 text-red-800'; chip.className = `px-3 py-1 text-sm font-medium rounded-full ${colors}`; return chip; };
-                const populateContainer = (container, keywords, type, emptyMessage) => { container.innerHTML = ''; if (keywords && keywords.length > 0) { keywords.forEach(kw => container.appendChild(createKeywordChip(kw, type))); } else { container.innerHTML = `<p class="text-sm text-gray-500">${emptyMessage}</p>`; } };
+                const createKeywordChip = (keyword, type) => { 
+                    const chip = document.createElement('span'); 
+                    chip.textContent = keyword; 
+                    let colors = 'bg-gray-100 text-gray-800'; 
+                    if (type === 'hard') colors = 'bg-blue-100 text-blue-800 border border-blue-200'; 
+                    if (type === 'soft') colors = 'bg-indigo-100 text-indigo-800 border border-indigo-200'; 
+                    if (type === 'missing') colors = 'bg-white text-red-700 border border-red-200 shadow-sm'; 
+                    chip.className = `px-3 py-1 text-sm font-medium rounded-full ${colors}`; 
+                    return chip; 
+                };
+                
+                const populateContainer = (container, keywords, type, emptyMessage) => { 
+                    container.innerHTML = ''; 
+                    if (keywords && keywords.length > 0) { 
+                        keywords.forEach(kw => container.appendChild(createKeywordChip(kw, type))); 
+                    } else { 
+                        container.innerHTML = `<p class="text-sm text-gray-400 italic">${emptyMessage}</p>`; 
+                    } 
+                };
                 
                 populateContainer(hardSkillsContainer, analysis.matchedHardSkills, 'hard', 'No matching hard skills found.');
                 populateContainer(softSkillsContainer, analysis.matchedSoftSkills, 'soft', 'No matching soft skills found.');
-                populateContainer(missingHardSkillsContainer, analysis.missingHardSkills, 'missing', 'None! All required hard skills are covered.');
-                populateContainer(missingSoftSkillsContainer, analysis.missingSoftSkills, 'missing', 'None! All required soft skills are covered.');
+                populateContainer(missingHardSkillsContainer, analysis.missingHardSkills, 'missing', 'Great! No key technical skills missing.');
+                populateContainer(missingSoftSkillsContainer, analysis.missingSoftSkills, 'missing', 'Great! No key soft skills missing.');
 
                 // Populate Suggestions, Recommendations, & Generated Resume
                 generateSuggestions(analysis.suggestions);
                 generateRecommendations(analysis.recommendations);
                 updatedResumeText.value = analysis.generatedResume;
+                
+                // Show Generation Section
                 generationSection.classList.remove('hidden');
 
-                // MODIFICATION 2: Added success pop-up for scores 60% or higher.
+                // Success Popup
                 if (analysis.matchScore >= 60) {
-                    showMessage(`🎉 Cheers! With a score of ${analysis.matchScore}%, your resume is a strong match. You're ready to apply, homie!`);
+                    showMessage(`🎉 Cheers! With a score of ${analysis.matchScore}%, your resume is a strong match.`, "🚀");
                 }
 
-                resultsSection.scrollIntoView({ behavior: 'smooth' });
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             } catch (error) { 
                 console.error("Analysis failed:", error); 
-                showMessage("The AI is not working right now. Please try again in a few minutes!"); 
+                showMessage("The AI service is temporarily unavailable or the resume text was too long. Please try again.", "⚠️"); 
             } finally { 
                 analyzeBtn.disabled = false; 
                 analyzeBtn.classList.remove('is-loading'); 
-            }
-        });
-
-        // --- Listen for Enter key to trigger analysis ---
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') {
-                // Prevent the default action (like adding a new line in a textarea)
-                event.preventDefault();
-                
-                // Trigger the click event on the analysis button
-                analyzeBtn.click();
+                analyzeBtn.classList.add('hover:-translate-y-1', 'shadow-lg');
             }
         });
 
@@ -468,7 +573,7 @@
                         break;
                     }
                 }
-                suggestionsHTML += `<li><span class="mr-3">${icon}</span><span>${suggestion}</span></li>`;
+                suggestionsHTML += `<li><span class="mr-3 text-xl">${icon}</span><span>${suggestion}</span></li>`;
             });
             suggestionsHTML += '</ul>';
             suggestionsContainer.innerHTML = suggestionsHTML;
@@ -476,13 +581,13 @@
 
         function generateRecommendations(recommendations) {
             if (!recommendations || recommendations.length === 0) {
-                recommendationsContainer.innerHTML = '<p class="text-sm text-gray-500">No specific recommendations were generated. The resume looks solid overall.</p>';
+                recommendationsContainer.innerHTML = '<p class="text-sm text-gray-500">No specific recommendations were generated.</p>';
                 return;
             }
             
             let recommendationsHTML = '<ul>';
             recommendations.forEach(rec => {
-                recommendationsHTML += `<li><span class="text-indigo-500 mr-3">⭐</span><span>${rec}</span></li>`;
+                recommendationsHTML += `<li><span class="text-indigo-500 mr-3 text-xl">⭐</span><span>${rec}</span></li>`;
             });
             recommendationsHTML += '</ul>';
             recommendationsContainer.innerHTML = recommendationsHTML;
@@ -491,9 +596,10 @@
         copyResumeBtn.addEventListener('click', () => {
             updatedResumeText.select();
             document.execCommand('copy');
-            copyResumeBtn.textContent = 'Copied!';
+            const originalText = copyResumeBtn.innerHTML;
+            copyResumeBtn.innerHTML = `<span class="text-green-400">✓</span> Copied!`;
             setTimeout(() => {
-                copyResumeBtn.textContent = 'Copy Text';
+                copyResumeBtn.innerHTML = originalText;
             }, 2000);
         });
 
